@@ -32,6 +32,11 @@ on EL/Fedora based system, usually :
 sudo dnf install -y cmake g++ pkgconfig yaml-cpp-devel lm_sensors-devel
 ```
 
+on SLES/openSUSE, usually:
+```bash
+sudo zypper install -y cmake gcc-c++ pkg-config yaml-cpp-devel libsensors4-devel
+```
+
 1. In the thinkfan main directory, do
    ```bash
    mkdir build && cd build
