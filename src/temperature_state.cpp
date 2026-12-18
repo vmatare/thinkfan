@@ -21,6 +21,7 @@
 
 #include "temperature_state.h"
 #include "error.h"
+#include <algorithm>
 #include <cmath>
 
 namespace thinkfan {
@@ -89,8 +90,12 @@ void TemperatureState::Ref::add_temp(int t)
 
 	*biased_temp_ = *temp_ + int(*bias_);
 
-	if (*biased_temp_ > *tstate_->tmax)
-		tstate_->tmax = biased_temp_;
+	// Recompute the maximum over all sensors. Only moving tmax when a
+	// temperature rises misses the case where the sensor tmax points at
+	// cools down and another sensor, already read in this cycle, is now
+	// the hottest one.
+	tstate_->tmax = std::max_element(tstate_->biased_temps_.begin(),
+	                                 tstate_->biased_temps_.end());
 
 	skip_temp();
 }
