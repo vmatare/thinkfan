@@ -87,6 +87,10 @@ public:
 	int num() const;
 
 	static int string_to_int(string &level);
+
+private:
+	static void check_limits(const vector<int> &lower_limit,
+	                         const vector<int> &upper_limit);
 };
 
 

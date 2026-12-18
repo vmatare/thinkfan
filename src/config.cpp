@@ -328,13 +328,21 @@ Level::Level(int level, const vector<int> &lower_limit, const vector<int> &upper
   level_n_(level),
   lower_limit_(lower_limit),
   upper_limit_(upper_limit)
-{}
+{
+	check_limits(lower_limit, upper_limit);
+}
 
 Level::Level(string level, const vector<int> &lower_limit, const vector<int> &upper_limit)
 : level_s_(level),
   level_n_(string_to_int(level_s_)),
   lower_limit_(lower_limit),
   upper_limit_(upper_limit)
+{
+	check_limits(lower_limit, upper_limit);
+}
+
+void Level::check_limits(const vector<int> &lower_limit,
+                         const vector<int> &upper_limit)
 {
 	if (lower_limit.size() != upper_limit.size())
 		error<ConfigError>(MSG_CONF_LIMITLEN);
