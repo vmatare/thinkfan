@@ -278,7 +278,7 @@ string TpSensorDriver::lookup()
 	if (f.is_open() && f.good())
 		return conf_path_;
 	else
-		throw IOerror(MSG_SENSOR_INIT(path()), errno);
+		throw IOerror(MSG_SENSOR_INIT(conf_path_), errno);
 }
 
 string TpSensorDriver::type_name() const
